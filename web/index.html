@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f8f6">
+  <title>RealGo · Manzillar</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="logo" viewBox="0 0 32 32"><path d="M16 29C10 23 5 18 5 12a11 11 0 1 1 22 0c0 6-5 11-11 17Z" fill="currentColor" stroke="none"/><path d="m10 13 4 4 8-9" stroke="white" stroke-width="3" fill="none"/></symbol>
+    <symbol id="back" viewBox="0 0 24 24"><path d="M19 12H5m7-7-7 7 7 7"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-7-7 7 7-7 7"/></symbol>
+    <symbol id="photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8" cy="9" r="1.5"/><path d="m3 17 4-4 4 4 5-6 5 5"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+    <symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 1 1 16 0"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="pen" viewBox="0 0 24 24"><path d="M12 5H6a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-6M18 3l3 3-10 10-4 1 1-4Z"/></symbol>
+    <symbol id="home" viewBox="0 0 24 24"><path d="m2 11 10-9 10 9M5 9v12h5v-7h4v7h5V9"/></symbol>
+    <symbol id="chat-icon" viewBox="0 0 24 24"><path d="M9 4H7a4 4 0 0 0-4 4v7a4 4 0 0 0 4 4h1v3l5-3h4a4 4 0 0 0 4-4v-3M17 2c0 3-2 5-5 5 3 0 5 2 5 5 0-3 2-5 5-5-3 0-5-2-5-5ZM7 14h5"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M9 5c0 5-3 8-8 8 5 0 8 3 8 8 0-5 3-8 8-8-5 0-8-3-8-8Zm10-4c0 3-1 4-4 4 3 0 4 1 4 4 0-3 1-4 4-4-3 0-4-1-4-4Z"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path d="m12 2 3 6.5 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="map" viewBox="0 0 24 24"><path d="m2 6 7-3 6 3 7-3v15l-7 3-6-3-7 3ZM9 3v15m6-12v15"/></symbol>
+    <symbol id="purse" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="15" rx="3"/><path d="m3 7 12-5a2 2 0 0 1 3 2v2m4 5h-5a2.5 2.5 0 0 0 0 5h5"/></symbol>
+    <symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3"/></symbol>
+    <symbol id="movie" viewBox="0 0 24 24"><rect x="2" y="5" width="13" height="14" rx="3"/><path d="m15 10 7-4v12l-7-4"/></symbol>
+  </svg>
+  <header class="site wrap">
+    <button class="square" id="go-back" aria-label="Ortga" hidden><svg><use href="#back"/></svg></button>
+    <button class="wordmark" data-page="explore" aria-label="RealGo bosh sahifasi"><svg><use href="#logo"/></svg>Real<span>Go</span></button>
+    <button class="profile" data-page="wallet" aria-label="Sandig‘im"><svg><use href="#purse"/></svg><span id="balance">Sandig‘im</span></button>
+  </header>
+
+  <aside id="receipt" role="status" hidden>
+    <button id="receipt-open" data-page="wallet"><strong id="receipt-total"></strong><span id="receipt-name"></span></button>
+    <button id="receipt-close" aria-label="Yopish"><svg><use href="#close"/></svg></button>
+  </aside>
+  <main class="wrap">
+    <section id="notice" role="alert" hidden>
+      <p id="error"></p><button type="button" id="retry">Qayta urinish</button>
+    </section>
+
+    <section class="screen" id="explore">
+      <div class="explore-head">
+        <h1>Qayerga boramiz?</h1>
+        <label class="search-box">
+          <svg><use href="#search-icon"/></svg>
+          <input id="search" type="search" autocomplete="off" aria-label="Manzil qidirish" placeholder="Joy, shahar yoki xizmat">
+        </label>
+      </div>
+      <div id="categories" class="pills" role="group" aria-label="Toifalar"></div>
+      <div class="row small">
+        <span id="results" role="status">Manzillar yuklanmoqda…</span>
+        <select id="sort" aria-label="Saralash">
+          <option value="regular">Tavsiya etilgan</option>
+          <option value="price">Arzonidan</option>
+          <option value="rating">Yuqori bahodan</option>
+          <option value="reviews">Ko‘p sharhlidan</option>
+        </select>
+      </div>
+      <button type="button" class="earn-link" data-page="write">
+        <svg><use href="#purse"/></svg>
+        <span>Sharh yozib ulush oling<small id="earn-link-text">24 soat · Sinov balansi</small></span>
+        <svg><use href="#arrow"/></svg>
+      </button>
+      <div id="places"></div>
+      <div id="no-place" class="card" hidden>
+        <p>Manzil topilmadi. Birinchi sharhni siz qoldirishingiz mumkin.</p>
+        <button id="add-place" class="primary">Yangi joy qo‘shish</button>
+      </div>
+      <p class="credit"><a href="/credits.html" target="_blank" rel="noopener noreferrer">Surat manbalari</a></p>
+    </section>
+    <section class="screen narrow" id="place" hidden>
+      <div class="hero">
+        <img id="venue-image" alt="">
+        <div class="hero-title">
+          <p><svg><use href="#pin"/></svg><span id="area"></span></p>
+          <h1 id="venue-name"></h1>
+          <p id="venue-category"></p>
+        </div>
+      </div>
+      <div class="place-info">
+        <div id="venue-stats" class="stats"></div>
+        <p id="description"></p>
+        <p id="source" class="sample"></p>
+        <div class="card offer">
+          <h2>So‘nggi 24 soat</h2>
+          <p id="topics" class="subtitle"></p>
+          <p id="latest" class="muted"></p>
+          <button type="button" id="open-report" class="primary">
+            <span id="open-caption">Sharhlarni ochish</span><svg><use href="#arrow"/></svg>
+          </button>
+        </div>
+        <details id="free-reviews" class="card" hidden>
+          <summary id="free-label">Bepul sharhlar</summary>
+          <p class="muted">Bu sharhlarni mehmonlar kamida 24 soat avval yozgan. Hozirgi sharoit o‘zgargan bo‘lishi mumkin.</p>
+          <ul id="free-list"></ul>
+        </details>
+        <button class="secondary" id="open-plan"><svg><use href="#map"/></svg>Safar rejasini tuzish</button>
+        <button id="review-place" class="flat wide"><svg><use href="#pen"/></svg>Sharh yozib ulush olish</button>
+      </div>
+    </section>
+    <section class="screen narrow" id="report" hidden>
+      <p class="eyebrow" data-venue></p>
+      <h1>Sharhlar va tahlil</h1>
+      <article class="analysis">
+        <p class="kicker"><svg><use href="#spark"/></svg>Sharhlar xulosasi</p>
+        <h2 id="verdict"></h2>
+        <p id="summary"></p>
+        <p id="limits" class="muted"></p>
+        <div class="duo">
+          <button class="primary" data-page="chat"><svg><use href="#chat-icon"/></svg>Savol berish</button>
+          <button id="plan-report" class="secondary"><svg><use href="#map"/></svg>Safar rejasi</button>
+        </div>
+      </article>
+      <div class="row baseline">
+        <h2 id="timeline-heading">Kuzatuvlar</h2>
+        <span class="muted">Toshkent vaqti</span>
+      </div>
+      <div class="pills" id="review-filters" role="group" aria-label="Sharhlarni filtrlash"></div>
+      <ol id="timeline"></ol>
+      <details id="distribution" class="card">
+        <summary>To‘lov qanday taqsimlanadi?</summary>
+        <p id="split"></p>
+      </details>
+      <button class="flat wide" id="reset">To‘lovni qayta sinash</button>
+    </section>
+    <section id="plan" class="screen narrow" hidden>
+      <p class="eyebrow" data-venue></p>
+      <h1>Safar rejasi</h1>
+      <form id="plan-form" class="card">
+        <div class="plan-inputs">
+          <label>Kishi soni<input id="people" type="number" inputmode="numeric" min="1" max="50" value="2" required></label>
+          <label>Jami byudjet, so‘m<input id="budget" inputmode="numeric" type="text" placeholder="Ixtiyoriy"></label>
+        </div>
+        <button type="submit" class="primary">Hisoblash</button>
+        <p class="error" id="plan-error" role="alert" hidden></p>
+      </form>
+      <div id="estimate" hidden>
+        <div class="analysis">
+          <p id="travellers" class="kicker"></p>
+          <h2 id="total"></h2>
+          <p id="each"></p>
+          <p id="difference"></p>
+          <dl id="breakdown" class="ledger"></dl>
+          <p id="plan-note" class="muted"></p>
+        </div>
+        <h2>Safaringiz uchun tavsiyalar</h2>
+        <ol id="itinerary"></ol>
+        <a class="primary" id="route" target="_blank" rel="noopener noreferrer"><svg><use href="#map"/></svg>Xaritada yo‘lni ko‘rish</a>
+        <p class="sample" id="map-note"></p>
+      </div>
+    </section>
+    <section class="screen narrow" id="write" hidden>
+      <h1>Sharh qoldirish</h1>
+      <article id="reward" hidden>
+        <div class="row"><strong id="reward-label">Sizning ulushingiz</strong><span>Sinov · 24 soat</span></div>
+        <p id="reward-value" aria-live="polite"></p>
+        <p id="reward-example"></p>
+        <div id="reward-sales" role="group" aria-label="Taxminiy xaridlar soni"></div>
+        <p id="reward-note">Xarid bo‘lmasa, daromad bo‘lmaydi.</p>
+        <details id="reward-more">
+          <summary>Ulush va yechish shartlari</summary>
+          <ol id="reward-rules"></ol>
+        </details>
+      </article>
+      <form id="review-form" novalidate>
+        <progress id="progress" max="4" value="1" aria-label="Sharh bosqichi"></progress>
+        <fieldset id="location">
+          <legend>Hozir qayerdasiz?</legend>
+          <p class="muted">Yaqin joylarni topish uchun joylashuvingiz kerak. Hududni GeoNames ma’lumotlari yordamida taxminan aniqlaymiz. Yangi joy xaritada taxminan ko‘rsatiladi. Faqat ommaviy joylarni qo‘shing.</p>
+          <button id="locate" class="secondary" type="button"><svg><use href="#target"/></svg><span>Joylashuvni ulashish</span></button>
+          <button id="location-settings" type="button" class="flat wide" hidden>Telegram sozlamalarini ochish</button>
+          <p id="address" role="status" hidden></p>
+          <div id="match" hidden>
+            <label>Joyning nomi<input type="text" id="name" maxlength="80" placeholder="Tashkilot yoki xizmat nomini yozing" autocomplete="off"></label>
+            <div id="match-buttons"></div>
+            <div id="new-venue" hidden>
+              <label>Xizmat turi<input id="category" list="type-list" maxlength="45" placeholder="Masalan, sartaroshxona"></label>
+              <datalist id="type-list"></datalist>
+            </div>
+            <p class="muted" id="matched" role="status"></p>
+          </div>
+          <p class="sample">Taxminiy hudud · <a href="https://www.geonames.org/" rel="noreferrer noopener" target="_blank">GeoNames</a></p>
+        </fieldset>
+
+        <fieldset id="assessment" hidden>
+          <legend id="rating-title">Joyni qanday baholaysiz?</legend>
+          <div id="stars" role="group" aria-label="Baho"></div>
+          <p id="rating-hint" class="muted" aria-live="polite">1 dan 5 gacha baho bering</p>
+          <label>Mavzu<input id="topic" maxlength="45" placeholder="Masalan, xizmat sifati"></label>
+          <div class="pills" id="topic-options"></div>
+          <label>Kuzatuvingiz<textarea id="review-body" rows="4" minlength="8" maxlength="700" placeholder="Qancha kutdingiz? Qaysi xizmat uchun qo‘shimcha pul to‘ladingiz?"></textarea></label>
+          <p class="muted" id="review-length">8–700 ta belgi</p>
+          <input id="attachment" type="file" accept="image/*,video/mp4" multiple hidden>
+          <button id="add-photo" type="button" class="secondary"><svg><use href="#photo"/></svg>Surat yoki video qo‘shish</button>
+          <p class="muted" id="media-hint" role="status">4 tagacha surat va 1 ta MP4 video (12 MB gacha). Ixtiyoriy.</p>
+          <div id="preview"></div>
+        </fieldset>
+        <fieldset id="expenses" hidden>
+          <legend>Guruh qancha sarfladi?</legend>
+          <p class="muted">Jami xarajatlarni so‘mda yozing. Bu ma’lumot boshqa sayohatchilarga safarni rejalashda yordam beradi. Summalarni kiritish ixtiyoriy.</p>
+          <label>Kishi soni<input id="party" type="number" min="1" max="50" inputmode="numeric" value="1"></label>
+          <div id="cost-inputs"></div>
+          <div id="expense-summary" aria-live="polite" hidden></div>
+        </fieldset>
+        <fieldset id="confirm" hidden>
+          <legend>Sharhni tekshiring</legend>
+          <p id="reward-confirm" class="income"></p>
+          <div class="card" id="review-summary"></div>
+          <p class="muted">Dastlabki 24 soatda sharhingiz, surat va videolaringizni xaridorlar ko‘radi. Keyin ular hammaga bepul ochiladi.</p>
+          <button class="flat wide" type="button" id="edit">Tahrirlash</button>
+        </fieldset>
+        <p id="review-error" class="error" role="alert" hidden></p>
+        <button class="primary" id="continue" type="submit" hidden>Davom etish<svg><use href="#arrow"/></svg></button>
+        <button id="discard" type="button" class="flat wide">Bekor qilish</button>
+      </form>
+    </section>
+    <section class="screen narrow" id="mine" hidden>
+      <h1>Sharhlarim</h1>
+      <p id="review-saved" class="success" role="status" hidden>Sharhingiz saqlandi.</p>
+      <p id="empty" class="subtitle">Birinchi sharhingizni yozing. Boshqa mehmonlar to‘plamni sotib olsa, ulushingiz shu yerda ko‘rinadi.</p>
+      <button class="secondary" data-page="write"><svg><use href="#pen"/></svg>Sharh yozib ulush olish</button>
+      <ul id="my-reviews"></ul>
+    </section>
+    <section class="screen narrow" id="wallet" hidden>
+      <h1>Sandig‘im</h1>
+      <article class="cash">
+        <p>Sinov balansi</p>
+        <h2 id="amount"></h2>
+        <progress id="goal" aria-label="Mablag‘ni yechishgacha"></progress>
+        <p id="minimum"></p>
+        <button id="withdraw" class="primary">Yechib olish</button>
+      </article>
+      <p class="income" id="last-credit" hidden></p>
+      <p id="payout-status" role="status" class="success" hidden></p>
+      <div class="stats" id="sales"></div>
+      <p class="muted">Har xaridning 80 foizi to‘plam mualliflari o‘rtasida taqsimlanadi. Sinov balansidagi pul kartaga o‘tkazilmaydi.</p>
+      <button type="button" class="secondary" data-page="write">Sharh yozib ulush olish</button>
+      <h2>Amaliyotlar tarixi</h2>
+      <ul id="history"></ul>
+      <p class="subtitle" id="no-sales">Hozircha amaliyotlar yo‘q.</p>
+    </section>
+    <section class="screen narrow" id="chat" hidden>
+      <p class="eyebrow" data-venue></p>
+      <h1>Sharhlar bo‘yicha suhbat</h1>
+      <p class="muted">Javoblar sharhlar va xarajatlar asosida shakllanadi.</p>
+      <div id="messages" role="log" aria-live="polite"></div>
+      <div id="suggestions"></div>
+      <form id="question-form">
+        <input id="question" required minlength="2" maxlength="300" aria-label="Savolingiz" placeholder="Masalan, narxini oqlaydimi?" enterkeyhint="send" autocomplete="off">
+        <button type="submit" class="square" aria-label="Savol yuborish"><svg><use href="#arrow"/></svg></button>
+      </form>
+    </section>
+  </main>
+
+  <nav class="dock" aria-label="Sahifalar">
+    <div class="wrap">
+      <button data-page="explore" aria-current="page"><svg><use href="#home"/></svg>Manzillar</button>
+      <button data-page="write"><svg><use href="#pen"/></svg>Sharh yozish</button>
+      <button data-page="mine"><svg><use href="#user"/></svg>Sharhlarim</button>
+      <button data-page="wallet"><svg><use href="#purse"/></svg>Sandig‘im</button>
+    </div>
+  </nav>
+
+  <dialog id="payment" aria-labelledby="pay-title">
+    <div class="row">
+      <p class="eyebrow">RealGo · Telegram</p>
+      <button class="square" type="button" data-close aria-label="Yopish"><svg><use href="#close"/></svg></button>
+    </div>
+    <h2 id="pay-title">Sharhlarni ochish</h2>
+    <div class="bill">
+      <img id="dialog-photo" alt="">
+      <div><strong data-venue></strong><p class="muted" id="dialog-count"></p></div>
+    </div>
+    <div class="row total"><span>Jami</span><strong id="dialog-price"></strong></div>
+    <p class="muted">Kirish 24 soat amal qiladi. Har bir sharh yozilganidan 24 soat o‘tib hammaga bepul ochiladi. Sinov to‘lovi, pul yechilmaydi.</p>
+    <p class="income" id="own-purchase" hidden>To‘plamda sizning sharhingiz ham bor. O‘z xaridingiz uchun ulush berilmaydi.</p>
+    <p id="payment-error" class="error" role="alert" hidden></p>
+    <button type="button" class="primary" id="confirm-payment">To‘lovni tasdiqlash</button>
+    <button type="button" data-close class="flat wide">Bekor qilish</button>
+  </dialog>
+  <dialog id="viewer" aria-label="Media">
+    <button class="square" data-close type="button" aria-label="Yopish"><svg><use href="#close"/></svg></button>
+    <div id="full-media"></div>
+  </dialog>
+  <dialog id="payout" aria-labelledby="payout-title">
+    <h2 id="payout-title">Yechishni tasdiqlaysizmi?</h2>
+    <p id="payout-label"></p>
+    <p class="muted">Bu sinov amaliyoti. Haqiqiy pul o‘tkazilmaydi.</p>
+    <p id="payout-error" class="error" role="alert" hidden></p>
+    <button id="confirm-payout" class="primary">Tasdiqlash</button>
+    <button data-close class="flat wide">Bekor qilish</button>
+  </dialog>
+</body>
+</html>
